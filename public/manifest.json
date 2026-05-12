@@ -1,0 +1,56 @@
+{
+    "name": "React DomoApp",
+    "version": "0.0.1",
+    "size": {
+        "width": 3,
+        "height": 3
+    },
+    "mapping": [],
+    "id": "358c4a73-34d3-4c5e-b494-cf773320036e",
+    "proxyId": "d9974cb4-257b-4f05-806d-dcd3f53661a0",
+    "fileName": "manifest.json",
+    "datasetsMapping": [
+        {
+            "dataSetId": "02d0bb38-8cdd-49cb-be70-6332471e37b0",
+            "alias": "products",
+            "fields": [],
+            "dql": null
+        },
+        {
+            "dataSetId": "ad7f1d8c-dc80-49b3-b023-51d664d7468b",
+            "alias": "customers",
+            "fields": [],
+            "dql": null
+        },
+        {
+            "dataSetId": "d092a7ab-8f62-43a8-914a-0f1792bb79bc",
+            "alias": "purchaseEvents",
+            "fields": [],
+            "dql": null
+        },
+        {
+            "dataSetId": "003a08b9-9075-4e7f-bbb0-49676e38959a",
+            "alias": "predictions",
+            "fields": [],
+            "dql": null
+        },
+        {
+            "dataSetId": "1d53f92b-a548-42ea-802c-6ceda65973f2",
+            "alias": "emailTemplates",
+            "fields": [],
+            "dql": null
+        }
+    ],
+    "collectionsMapping": [
+        {
+            "id": "81c12852-d11b-4b20-a009-7995aa27f603",
+            "name": "notification_queue",
+            "syncEnabled": false
+        },
+        {
+            "id": "a64dbcb8-c2d2-4637-9d12-6f59204e1e3e",
+            "name": "customer_state",
+            "syncEnabled": false
+        }
+    ]
+}

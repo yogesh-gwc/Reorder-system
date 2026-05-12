@@ -1,0 +1,32 @@
+import React from 'react';
+
+const InventoryTable = ({ data, columns }) => {
+  return (
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <table className="w-full text-left">
+        <thead className="bg-gray-50 border-b border-gray-100">
+          <tr>
+            {columns.map((col) => (
+              <th key={col.key} className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                {col.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {data.map((row, idx) => (
+            <tr key={idx} className="hover:bg-gray-50 transition-colors">
+              {columns.map((col) => (
+                <td key={col.key} className="px-6 py-4 text-sm text-gray-700">
+                  {row[col.key]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default InventoryTable;
