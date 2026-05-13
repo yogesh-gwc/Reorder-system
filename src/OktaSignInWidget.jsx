@@ -3,7 +3,8 @@ import OktaSignIn from '@okta/okta-signin-widget';
 import '@okta/okta-signin-widget/dist/css/okta-sign-in.min.css';
 import config from './config';
 
-const OktaSignInWidget = ({ onError }) => {
+// OktaSignInWidget.jsx
+const OktaSignInWidget = ({ onSuccess, onError }) => { // Destructure onSuccess
   const widgetRef = useRef();
 
   useEffect(() => {
@@ -11,33 +12,31 @@ const OktaSignInWidget = ({ onError }) => {
 
     const widget = new OktaSignIn({
       baseUrl: config.widget.baseUrl,
-
       clientId: config.widget.clientId,
-
       redirectUri: config.widget.redirectUri,
-
       authParams: {
         issuer: config.widget.issuer,
         scopes: config.widget.scopes,
         pkce: true,
-        responseType: ['code'],
+        responseType: ['code', 'id_token'], // Ensure id_token is requested
       },
     });
 
-    widget
-      .showSignInAndRedirect({
-        el: widgetRef.current,
-      })
-      .catch((err) => {
-        console.error('OKTA ERROR:', err);
-
-        if (onError) {
-          onError(err);
+    // Use renderEl instead of showSignInAndRedirect for better React integration
+    widget.renderEl(
+      { el: widgetRef.current },
+      (res) => {
+        if (res.status === 'SUCCESS') {
+          onSuccess(res.tokens);
         }
-      });
+      },
+      (err) => {
+        onError(err);
+      }
+    );
 
     return () => widget.remove();
-  }, [onError]);
+  }, [onSuccess, onError]);
 
   return <div ref={widgetRef} />;
 };
