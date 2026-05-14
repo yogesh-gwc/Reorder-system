@@ -4,22 +4,19 @@ import OktaSignInWidget from './OktaSignInWidget';
 import { useOktaAuth } from '@okta/okta-react';
 
 const Login = () => {
-  const { oktaAuth, authState } = useOktaAuth();
-
-  const onSuccess = (tokens) => {
-    // Store tokens and set the user to authenticated immediately
-    oktaAuth.handleLoginRedirect(tokens);
-  };
+  const { authState } = useOktaAuth();
 
   const onError = (err) => {
     console.error('Sign in error:', err);
   };
 
-  if (!authState) return <div>Loading...</div>;
+  if (!authState) {
+    return <div>Loading...</div>;
+  }
 
   return authState.isAuthenticated
     ? <Redirect to="/" />
-    : <OktaSignInWidget onSuccess={onSuccess} onError={onError} />;
+    : <OktaSignInWidget onError={onError} />;
 };
 
 export default Login;
